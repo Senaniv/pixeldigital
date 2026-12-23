@@ -43,7 +43,7 @@ export default async function CustomSoftwarePage({
   const icons = [Package, ShoppingBag, Users, BarChart3];
 
   return (
-    <div className="pt-10 sm:pt-14 pb-20 bg-[#0A0F1E] min-h-screen">
+    <div className="pt-10 sm:pt-14 pb-20 bg-canvas min-h-screen">
       <div className="max-w-6xl mx-auto px-5 lg:px-8">
         {/* Back Link */}
         <Link
@@ -103,7 +103,7 @@ export default async function CustomSoftwarePage({
         </div>
 
         {/* Highlighted Featured Sample: Warehouse Management System */}
-        <div className="card rounded-[28px] p-8 sm:p-12 mb-20 relative overflow-hidden border-purple-500/20 bg-gradient-to-br from-[#131B34] via-[#0F172A] to-[#0A0F1E]">
+        <div className="card rounded-[28px] p-8 sm:p-12 mb-20 relative overflow-hidden border-purple-500/20 bg-gradient-to-br from-[#131B34] via-surface to-canvas">
           <div className="flex flex-wrap items-center gap-2.5 mb-6">
             <span className="chip text-purple-300 border-purple-500/30 bg-purple-500/10">
               <Sparkles size={12} className="text-purple-400" />

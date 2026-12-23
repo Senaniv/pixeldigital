@@ -59,7 +59,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
-      <body className={`${ibmPlexSans.className} antialiased bg-[#0A0F1E] text-white`}>
+      <body className={`${ibmPlexSans.className} antialiased bg-canvas text-white`}>
         <NextIntlClientProvider messages={messages}>
           <Header />
           <main>{children}</main>

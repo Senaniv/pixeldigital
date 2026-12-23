@@ -22,7 +22,7 @@ export default function Footer() {
   return (
     <footer className="mt-20 sm:mt-24 px-3 pb-5 sm:px-5">
       {/* Neyrosoft 28px Inner Container */}
-      <div className="bg-[#0F172A] border border-white/10 shadow-2xl mx-auto max-w-6xl rounded-[28px] px-6 py-12 lg:px-10">
+      <div className="bg-surface border border-white/10 shadow-2xl mx-auto max-w-6xl rounded-[28px] px-6 py-12 lg:px-10">
         
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
           {/* Col 1: Brand & Social Circles */}
@@ -50,7 +50,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="bg-[#1E293B] text-gray-400 hover:bg-green-600 hover:text-white flex h-10 w-10 items-center justify-center rounded-full transition-all border border-white/5"
+                className="bg-surface-2 text-gray-400 hover:bg-green-600 hover:text-white flex h-10 w-10 items-center justify-center rounded-full transition-all border border-white/5"
               >
                 <MessageCircle size={18} />
               </a>
@@ -60,7 +60,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="bg-[#1E293B] text-gray-400 hover:bg-pink-600 hover:text-white flex h-10 w-10 items-center justify-center rounded-full transition-all border border-white/5"
+                className="bg-surface-2 text-gray-400 hover:bg-pink-600 hover:text-white flex h-10 w-10 items-center justify-center rounded-full transition-all border border-white/5"
               >
                 <InstagramIcon size={18} />
               </a>

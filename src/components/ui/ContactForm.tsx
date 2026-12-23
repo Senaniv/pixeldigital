@@ -16,7 +16,7 @@ export default function ContactForm() {
   };
 
   const inputClass =
-    'w-full bg-[#1E293B]/70 border border-white/10 rounded-2xl px-4 py-3.5 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/40 focus:bg-[#1E293B] transition-all duration-200 text-sm';
+    'w-full bg-surface-2/70 border border-white/10 rounded-2xl px-4 py-3.5 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/40 focus:bg-surface-2 transition-all duration-200 text-sm';
 
   return (
     <form onSubmit={handleSubmit} className="w-full space-y-4 text-left">
@@ -61,16 +61,16 @@ export default function ContactForm() {
           onChange={(e) => setFormData({ ...formData, type: e.target.value })}
           className={`${inputClass} cursor-pointer`}
         >
-          <option value="" disabled className="bg-[#0F172A]">
+          <option value="" disabled className="bg-surface">
             {t('form_type')}
           </option>
-          <option value="software" className="bg-[#0F172A]">
+          <option value="software" className="bg-surface">
             {t('form_type_software')}
           </option>
-          <option value="web" className="bg-[#0F172A]">
+          <option value="web" className="bg-surface">
             {t('form_type_web')}
           </option>
-          <option value="other" className="bg-[#0F172A]">
+          <option value="other" className="bg-surface">
             {t('form_type_other')}
           </option>
         </select>

@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-signal: var(--signal);
+  --color-signal-hover: var(--signal-hover);
+}
+
 :root {
   --background: #0A0F1E;
   --foreground: #F8FAFC;

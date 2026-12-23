@@ -15,7 +15,7 @@ export default function ContactCTA() {
   return (
     <section className="mx-auto mt-20 sm:mt-28 max-w-6xl px-5 lg:px-8">
       {/* Neyrosoft 28px Big Card */}
-      <div className="bg-[#0F172A] relative overflow-hidden rounded-[28px] border border-white/10 p-8 sm:p-14 text-white shadow-2xl">
+      <div className="bg-surface relative overflow-hidden rounded-[28px] border border-white/10 p-8 sm:p-14 text-white shadow-2xl">
         <div className="relative max-w-2xl">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
             {locale === 'az' ? 'Layihəniz var?' : 'Have a project in mind?'}

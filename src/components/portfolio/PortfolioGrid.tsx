@@ -29,7 +29,7 @@ export default function PortfolioGrid({
       {/* Neyrosoft Pill Filter Tabs */}
       {!hideFilter && (
         <div className="flex justify-center mb-12">
-          <div className="inline-flex items-center gap-1.5 bg-[#1E293B]/90 border border-white/10 rounded-full p-1.5 shadow-lg">
+          <div className="inline-flex items-center gap-1.5 bg-surface-2/90 border border-white/10 rounded-full p-1.5 shadow-lg">
             <button
               type="button"
               onClick={() => setFilter('all')}

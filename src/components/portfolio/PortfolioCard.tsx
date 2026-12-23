@@ -29,7 +29,7 @@ export default function PortfolioCard({ item, locale }: PortfolioCardProps) {
         className="card card-hover group block overflow-hidden rounded-[24px] cursor-pointer"
       >
         {/* Neyrosoft aspect-16/10 visual box */}
-        <div className="relative aspect-16/10 w-full overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#121D38] to-[#0A0F1E] border-b border-white/10 p-5 flex flex-col justify-between">
+        <div className="relative aspect-16/10 w-full overflow-hidden bg-gradient-to-br from-surface via-[#121D38] to-canvas border-b border-white/10 p-5 flex flex-col justify-between">
           
           {/* Subtle grid pattern */}
           <div
@@ -54,7 +54,7 @@ export default function PortfolioCard({ item, locale }: PortfolioCardProps) {
           </div>
 
           {/* Center Graphic representation */}
-          <div className="relative z-10 mx-auto w-full max-w-[280px] bg-[#0A0F1E]/90 rounded-xl p-3.5 border border-white/10 shadow-xl transition-transform duration-500 group-hover:scale-[1.04]">
+          <div className="relative z-10 mx-auto w-full max-w-[280px] bg-canvas/90 rounded-xl p-3.5 border border-white/10 shadow-xl transition-transform duration-500 group-hover:scale-[1.04]">
             <div className="flex items-center gap-1.5 mb-2.5">
               <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />

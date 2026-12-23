@@ -51,7 +51,7 @@ export default function PortfolioModal({ item, locale, onClose }: PortfolioModal
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#0F172A] border border-white/15 rounded-2xl shadow-2xl p-6 sm:p-8 text-left"
+        className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-surface border border-white/15 rounded-2xl shadow-2xl p-6 sm:p-8 text-left"
       >
         {/* Header with Close */}
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/10">

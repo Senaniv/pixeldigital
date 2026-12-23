@@ -31,7 +31,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       {/* Neyrosoft Floating Pill Bar */}
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 rounded-full border border-white/10 bg-[#0F172A]/85 pr-2.5 pl-5 backdrop-blur-xl shadow-xl shadow-black/20 sm:pr-3 sm:pl-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 rounded-full border border-white/10 bg-surface/85 pr-2.5 pl-5 backdrop-blur-xl shadow-xl shadow-black/20 sm:pr-3 sm:pl-6">
         
         {/* Brand Logo */}
         <Link href="/" className="shrink-0 flex items-center">
@@ -62,7 +62,7 @@ export default function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           
           {/* Dual Pill Language Switcher */}
-          <div className="bg-[#1E293B] border border-white/5 flex items-center gap-0.5 rounded-full p-1" role="group" aria-label="Dil seçimi">
+          <div className="bg-surface-2 border border-white/5 flex items-center gap-0.5 rounded-full p-1" role="group" aria-label="Dil seçimi">
             <button
               type="button"
               aria-pressed={locale === 'az'}
@@ -104,7 +104,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="bg-[#1E293B] text-white flex h-10 w-10 items-center justify-center rounded-full lg:hidden border border-white/5 transition-colors hover:bg-white/10"
+            className="bg-surface-2 text-white flex h-10 w-10 items-center justify-center rounded-full lg:hidden border border-white/5 transition-colors hover:bg-white/10"
             aria-label="Menyu"
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -114,7 +114,7 @@ export default function Header() {
 
       {/* Mobile Menu Overlay */}
       {menuOpen && (
-        <div className="lg:hidden fixed inset-x-3 top-20 rounded-[28px] border border-white/10 bg-[#0F172A]/95 p-6 backdrop-blur-2xl shadow-2xl z-50 animate-fadeIn">
+        <div className="lg:hidden fixed inset-x-3 top-20 rounded-[28px] border border-white/10 bg-surface/95 p-6 backdrop-blur-2xl shadow-2xl z-50 animate-fadeIn">
           <nav className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <Link

@@ -8,7 +8,7 @@
   },
   "hero": {
     "title": "We build automated solutions for the repetitive tasks that wear you down.",
-    "subtitle": "Warehouse tracking, order management, customer records and other manual work — tell us your challenge, we'll prepare a solution.",
+    "subtitle": "Warehouse tracking, order management, customer records and other manual work: tell us your challenge and we'll prepare a solution.",
     "cta_primary": "Tell us your challenge",
     "cta_secondary": "View Portfolio"
   },
@@ -17,15 +17,15 @@
     "items": [
       {
         "title": "Custom solutions",
-        "description": "Every project is built around your workflow — no templates, just tailored approaches."
+        "description": "Every project is built around your workflow: no templates, just tailored approaches."
       },
       {
         "title": "Fast and functional",
-        "description": "We combine design with functionality — beautiful to look at, correct in operation."
+        "description": "We combine design with functionality: beautiful to look at, reliable in operation."
       },
       {
         "title": "Support after delivery",
-        "description": "We stay with you after handover — questions, updates, expansions."
+        "description": "We stay with you after handover: questions, updates, expansions."
       }
     ]
   },
@@ -39,7 +39,7 @@
     "items": {
       "software": {
         "title": "Custom Software",
-        "description": "Stock counting, order registration, customer tracking — we automate the manual work you do every day.",
+        "description": "Stock counting, order registration, customer tracking: we automate the manual work you do every day.",
         "badge": "Main focus"
       },
       "web": {
@@ -102,42 +102,42 @@
       {
         "number": "05",
         "title": "Support",
-        "description": "We remain by your side after handover — for updates, questions and expansions."
+        "description": "We remain by your side after handover for updates, questions and expansions."
       }
     ]
   },
   "about": {
     "title": "About Us",
     "short_title": "Who we are",
-    "subtitle": "Pixel Digital Service — solving the big problems of small businesses with digital solutions.",
-    "description": "Daily manual work takes your time, causes errors and hinders growth. We replace that work with automated solutions — simple, functional, and built for you.",
+    "subtitle": "Pixel Digital Service solves the big problems of small businesses with digital solutions.",
+    "description": "Daily manual work takes your time, causes errors and hinders growth. We replace that work with simple, functional, automated solutions built for you.",
     "read_more": "Read more →",
     "values": [
       {
         "title": "Individual approach",
-        "description": "Every client's workflow is different. No standard template — a solution tailored to your needs."
+        "description": "Every client's workflow is different. No standard template, just a solution tailored to your needs."
       },
       {
         "title": "Transparency",
-        "description": "Price, timeline, capabilities — everything is discussed openly and clearly upfront."
+        "description": "Price, timeline, capabilities: everything is discussed openly and clearly upfront."
       },
       {
         "title": "Focus on results",
-        "description": "Not software that looks good but doesn't work — real solutions to real problems."
+        "description": "Not software that looks good but doesn't work: real solutions to real problems."
       },
       {
         "title": "Ongoing support",
-        "description": "We stay with you after the project ends — for us, this is a partnership."
+        "description": "We stay with you after the project ends. For us, this is a partnership."
       }
     ],
-    "story": "Pixel Digital Service was born from the digitalization needs of small and medium businesses. There are dozens of daily tasks done manually — inventory lists, order records, customer data... We build software solutions for these tasks.",
-    "team_placeholder": "Our team — small, agile, specialized. We give individual attention to every project.",
+    "story": "Pixel Digital Service was born from the digitalization needs of small and medium businesses. Dozens of daily tasks are still done manually, from inventory lists and order records to customer data. We build software solutions for these tasks.",
+    "team_placeholder": "Our team is small, agile, and specialized. We give individual attention to every project.",
     "response_time": "Response within 24 hours"
   },
   "contact": {
     "title": "Tell Us Your Challenge",
     "subtitle": "What task is slowing you down? A few sentences are enough.",
-    "cta_title": "Tell us your challenge — we'll prepare a solution",
+    "cta_title": "Tell us your challenge, we'll prepare a solution",
     "cta_subtitle": "What task is slowing you down? A few sentences are enough.",
     "whatsapp_btn": "Chat on WhatsApp",
     "instagram_btn": "Instagram",
@@ -185,7 +185,7 @@
     },
     "software": {
       "title": "Custom Software",
-      "hero": "Stock counting, order registration, customer tracking — we automate the manual work you do every day.",
+      "hero": "Stock counting, order registration, customer tracking: we automate the manual work you do every day.",
       "solutions_title": "Solution areas",
       "solutions": [
         {
@@ -200,7 +200,7 @@
         },
         {
           "icon": "👥",
-          "title": "CRM — Customer Management",
+          "title": "CRM (Customer Management)",
           "description": "Customer data, contact history, meetings, reminders"
         },
         {
@@ -215,7 +215,7 @@
     }
   },
   "common": {
-    "example_note": "This is an example project — not a real client project.",
+    "example_note": "This is an example project, not a real client project.",
     "coming_soon": "Coming Soon",
     "read_more": "Read more",
     "back": "Back",

@@ -28,7 +28,7 @@ export default async function PortfolioPage({
   const t = await getTranslations('portfolio');
 
   return (
-    <div className="pt-10 sm:pt-14 pb-20 bg-[#0A0F1E] min-h-screen">
+    <div className="pt-10 sm:pt-14 pb-20 bg-canvas min-h-screen">
       <div className="max-w-6xl mx-auto px-5 lg:px-8">
         {/* Neyrosoft Page Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">

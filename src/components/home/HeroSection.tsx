@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations, useLocale } from 'next-intl';
-import { ArrowRight, PhoneCall, Check, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, PhoneCall, Check, Sparkles, CheckCircle2, Zap, BarChart3 } from 'lucide-react';
 
 const WHATSAPP = 'https://wa.me/994558121400?text=Salam%2C%20layih%C9%99m%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20istirdim.';
 
@@ -98,7 +98,7 @@ export default function HeroSection() {
         {/* Right: Modern Visual Platform Card + Metric Card */}
         <div className="flex flex-col gap-4 justify-center">
           {/* Main Visual Box */}
-          <div className="card relative w-full overflow-hidden border border-white/10 bg-gradient-to-br from-[#0F172A] via-[#121D38] to-[#0A0F1E] p-6 sm:p-7 shadow-2xl flex flex-col justify-between gap-6">
+          <div className="card relative w-full overflow-hidden border border-white/10 bg-gradient-to-br from-surface via-[#121D38] to-canvas p-6 sm:p-7 shadow-2xl flex flex-col justify-between gap-6">
             {/* Top Bar of Mockup */}
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
@@ -117,8 +117,8 @@ export default function HeroSection() {
               <div className="space-y-3">
                 <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/5 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-xs">
-                      ⚡
+                    <div className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0">
+                      <Zap size={16} />
                     </div>
                     <div>
                       <div className="text-xs font-semibold text-white">Avtomatlaşdırılmış Proses</div>
@@ -130,8 +130,8 @@ export default function HeroSection() {
 
                 <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/5 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center font-bold text-xs">
-                      📊
+                    <div className="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center shrink-0">
+                      <BarChart3 size={16} />
                     </div>
                     <div>
                       <div className="text-xs font-semibold text-white">Hesabat və Müştəri Portalı</div>
@@ -154,7 +154,7 @@ export default function HeroSection() {
           </div>
 
           {/* Metric Card placed cleanly below mockup (zero occlusion) */}
-          <div className="card flex items-center gap-3 px-5 py-4 bg-[#0F172A]/95 border border-white/15 shadow-lg w-fit">
+          <div className="card flex items-center gap-3 px-5 py-4 bg-surface/95 border border-white/15 shadow-lg w-fit">
             <span className="icon-plate h-10 w-10 text-blue-400 shrink-0">
               <Sparkles size={20} />
             </span>
