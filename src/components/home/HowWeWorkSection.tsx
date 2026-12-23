@@ -22,13 +22,10 @@ export default function HowWeWorkSection() {
             className="card p-5 sm:p-6 flex flex-col justify-between hover:border-blue-500/30 transition-all duration-300"
           >
             <div>
-              <span className="chip w-fit text-blue-400 bg-blue-500/10 border-blue-500/20 font-mono">
-                {step.number}
-              </span>
-              <h3 className="text-white font-semibold text-base mt-4 mb-2">
+              <h3 className="text-white font-semibold text-base mb-2">
                 {step.title}
               </h3>
-              <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
+              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
                 {step.description}
               </p>
             </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { IBM_Plex_Sans } from 'next/font/google';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
@@ -9,7 +9,10 @@ import Footer from '@/components/layout/Footer';
 import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp';
 import '../globals.css';
 
-const inter = Inter({ subsets: ['latin'] });
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600', '700'],
+});
 
 export async function generateMetadata({
   params,
@@ -56,7 +59,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
-      <body className={`${inter.className} antialiased bg-[#0A0F1E] text-white`}>
+      <body className={`${ibmPlexSans.className} antialiased bg-[#0A0F1E] text-white`}>
         <NextIntlClientProvider messages={messages}>
           <Header />
           <main>{children}</main>

@@ -37,10 +37,9 @@ export default async function ContactPage({
       <div className="max-w-6xl mx-auto px-5 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="chip mb-4">
-            <Mail size={14} className="text-blue-400" />
-            <span>{locale === 'en' ? 'Contact' : 'Əlaqə'}</span>
-          </span>
+          <p className="text-blue-400 text-sm font-medium mb-3">
+            {locale === 'en' ? 'Contact' : 'Əlaqə'}
+          </p>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight tracking-tight">
             {t('title')}
           </h1>
@@ -117,10 +116,10 @@ export default async function ContactPage({
             <h3 className="text-xl font-bold text-white mb-2">
               {locale === 'en' ? 'Send a Message' : 'Forma ilə Müraciət'}
             </h3>
-            <p className="text-gray-400 text-xs sm:text-sm mb-6">
+            <p className="text-slate-400 text-xs sm:text-sm mb-6">
               {locale === 'en'
-                ? 'Fill in the details below — this will open WhatsApp with your pre-filled inquiry.'
-                : 'Məlumatları daxil edin — müraciətiniz avtomatik WhatsApp mesajına çevriləcək.'}
+                ? 'Fill in the details below and WhatsApp will open with your pre-filled inquiry.'
+                : 'Məlumatları daxil edin, müraciətiniz avtomatik WhatsApp mesajına çevriləcək.'}
             </p>
             <ContactForm />
           </div>

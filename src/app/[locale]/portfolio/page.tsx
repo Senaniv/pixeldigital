@@ -32,14 +32,13 @@ export default async function PortfolioPage({
       <div className="max-w-6xl mx-auto px-5 lg:px-8">
         {/* Neyrosoft Page Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="chip mb-4">
-            <span className="bg-blue-500 h-1.5 w-1.5 rounded-full" />
-            <span>{t('title')}</span>
-          </span>
+          <p className="text-blue-400 text-sm font-medium mb-3">
+            {t('title')}
+          </p>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 tracking-tight">
             {t('subtitle')}
           </h1>
-          <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
             {locale === 'en'
               ? 'Explore our concept architectures and real-world system designs.'
               : 'Biznes ehtiyaclarına uyğun hazırladığımız sistem nümunələri və konsept layihələr.'}
@@ -47,6 +46,9 @@ export default async function PortfolioPage({
         </div>
 
         {/* Portfolio Grid with Interactive Filters & Modals */}
+        <h2 className="sr-only">
+          {locale === 'en' ? 'Project list' : 'Layihələr siyahısı'}
+        </h2>
         <PortfolioGrid locale={locale} initialFilter="all" />
       </div>
     </div>

@@ -8,7 +8,7 @@
   },
   "hero": {
     "title": "Gündəlik təkrarlanan, sizi yoran işlərə avtomatik həllər hazırlayırıq.",
-    "subtitle": "Anbar, sifariş, müştəri idarəetməsi və digər əl ilə edilən işlər — fikrinizi bizə yazın, sizin üçün həll təklifi hazırlayaq.",
+    "subtitle": "Anbar, sifariş, müştəri idarəetməsi və digər əl ilə edilən işlər üçün fikrinizi bizə yazın, sizin üçün həll təklifi hazırlayaq.",
     "cta_primary": "Fikrinizi bizə yazın",
     "cta_secondary": "Portfolioya bax"
   },
@@ -17,15 +17,15 @@
     "items": [
       {
         "title": "Fərdi həllər",
-        "description": "Hər layihə sizin iş prosesinizə uyğun hazırlanır — şablon yox, fərdi yanaşma."
+        "description": "Hər layihə sizin iş prosesinizə uyğun hazırlanır: şablon yox, fərdi yanaşma."
       },
       {
         "title": "Sürətli və funksional",
-        "description": "Dizayn ilə funksionallığı birləşdiririk — gözəl görünən, düzgün işləyən."
+        "description": "Dizayn ilə funksionallığı birləşdiririk: gözəl görünən, düzgün işləyən."
       },
       {
         "title": "Layihədən sonra da dəstək",
-        "description": "Təhvildən sonra da yanınızdayıq — suallar, yeniləmələr, genişlənmələr."
+        "description": "Təhvildən sonra da yanınızdayıq: suallar, yeniləmələr, genişlənmələr."
       }
     ]
   },
@@ -39,7 +39,7 @@
     "items": {
       "software": {
         "title": "Xüsusi proqram təminatı",
-        "description": "Stok sayımı, sifariş qeydiyyatı, müştəri izlənməsi — əl ilə etdiyiniz işi sizin üçün avtomatlaşdırırıq.",
+        "description": "Stok sayımı, sifariş qeydiyyatı, müştəri izlənməsi kimi əl ilə etdiyiniz işi sizin üçün avtomatlaşdırırıq.",
         "badge": "Əsas fokus"
       },
       "web": {
@@ -102,15 +102,15 @@
       {
         "number": "05",
         "title": "Dəstək",
-        "description": "Təhvildən sonra da yanınızdayıq — yeniləmələr, suallar və genişlənmə üçün."
+        "description": "Təhvildən sonra da yanınızdayıq: yeniləmələr, suallar və genişlənmə üçün."
       }
     ]
   },
   "about": {
     "title": "Haqqımızda",
     "short_title": "Biz kimik?",
-    "subtitle": "Pixel Digital Service — kiçik bizneslərin böyük problemlərini rəqəmsal həllər ilə aradan qaldırır.",
-    "description": "Gündəlik əl ilə görülən işlər sizin vaxtınızı aparır, səhvlərə yol açır və böyüməyə mane olur. Biz həmin işləri avtomatik həllər ilə əvəz edirik — sadə, funksional və sizin üçün.",
+    "subtitle": "Pixel Digital Service kiçik bizneslərin böyük problemlərini rəqəmsal həllər ilə aradan qaldırır.",
+    "description": "Gündəlik əl ilə görülən işlər sizin vaxtınızı aparır, səhvlərə yol açır və böyüməyə mane olur. Biz həmin işləri sadə, funksional və avtomatik həllər ilə əvəz edirik.",
     "read_more": "Daha ətraflı →",
     "values": [
       {

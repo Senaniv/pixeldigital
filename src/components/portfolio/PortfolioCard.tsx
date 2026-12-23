@@ -42,12 +42,12 @@ export default function PortfolioCard({ item, locale }: PortfolioCardProps) {
 
           {/* Top badges */}
           <div className="relative z-10 flex items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/10 text-gray-200 border border-white/10 backdrop-blur-md">
+            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-gray-200 border border-white/10 backdrop-blur-md">
               {categoryLabel}
             </span>
 
             {item.isExample && (
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 backdrop-blur-md">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 backdrop-blur-md">
                 {t('example_badge')}
               </span>
             )}
@@ -59,7 +59,7 @@ export default function PortfolioCard({ item, locale }: PortfolioCardProps) {
               <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-              <span className="ml-2 text-[10px] text-gray-500 font-mono truncate">
+              <span className="ml-2 text-xs text-slate-400 font-mono truncate">
                 {item.id}.pixel-digital.az
               </span>
             </div>
@@ -70,7 +70,7 @@ export default function PortfolioCard({ item, locale }: PortfolioCardProps) {
           </div>
 
           {/* Bottom tag inside graphic */}
-          <div className="relative z-10 flex items-center gap-1.5 text-[11px] text-gray-400">
+          <div className="relative z-10 flex items-center gap-1.5 text-xs text-slate-400">
             <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
             <span>{item.technologies.slice(0, 3).join(' • ')}</span>
           </div>

@@ -48,11 +48,10 @@ export default function HeroSection() {
         
         {/* Left: Text & Action */}
         <div className="flex flex-col justify-center">
-          {/* Location / Status Chip */}
-          <span className="chip w-fit">
-            <span className="bg-blue-500 h-2 w-2 rounded-full animate-pulse" aria-hidden="true" />
-            <span>Bakı, Azərbaycan • Pixel Digital Service</span>
-          </span>
+          {/* Location / Status Kicker */}
+          <p className="text-slate-400 text-sm font-medium">
+            Bakı, Azərbaycan · Pixel Digital Service
+          </p>
 
           {/* Heading */}
           <h1 className="text-white mt-6 max-w-[17ch] text-[2.15rem] leading-[1.08] sm:text-[2.75rem] lg:text-[3.35rem] font-bold tracking-tight">
@@ -96,10 +95,10 @@ export default function HeroSection() {
           </p>
         </div>
 
-        {/* Right: Modern Visual Platform Card + Floating Metric Card */}
-        <div className="relative min-h-[320px] lg:min-h-[420px]">
+        {/* Right: Modern Visual Platform Card + Metric Card */}
+        <div className="flex flex-col gap-4 justify-center">
           {/* Main Visual Box */}
-          <div className="card relative h-full w-full overflow-hidden lg:absolute lg:inset-y-4 lg:right-0 lg:w-[92%] border border-white/10 bg-gradient-to-br from-[#0F172A] via-[#121D38] to-[#0A0F1E] p-6 sm:p-7 shadow-2xl flex flex-col justify-between">
+          <div className="card relative w-full overflow-hidden border border-white/10 bg-gradient-to-br from-[#0F172A] via-[#121D38] to-[#0A0F1E] p-6 sm:p-7 shadow-2xl flex flex-col justify-between gap-6">
             {/* Top Bar of Mockup */}
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
@@ -107,9 +106,9 @@ export default function HeroSection() {
                   <span className="w-3 h-3 rounded-full bg-red-500/80" />
                   <span className="w-3 h-3 rounded-full bg-amber-500/80" />
                   <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                  <span className="ml-2 text-xs font-mono text-gray-500">pixeldigital.app/admin</span>
+                  <span className="ml-2 text-xs font-mono text-slate-400">pixeldigital.app/admin</span>
                 </div>
-                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
                   Live System
                 </span>
               </div>
@@ -118,12 +117,12 @@ export default function HeroSection() {
               <div className="space-y-3">
                 <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/5 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-xs">
+                    <div className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-xs">
                       ⚡
                     </div>
                     <div>
                       <div className="text-xs font-semibold text-white">Avtomatlaşdırılmış Proses</div>
-                      <div className="text-[11px] text-gray-400">Anbar sayımı & Sifariş sinxronizasiyası</div>
+                      <div className="text-xs text-slate-400">Anbar sayımı və sifariş sinxronizasiyası</div>
                     </div>
                   </div>
                   <span className="text-xs font-semibold text-emerald-400">Aktiv</span>
@@ -131,37 +130,37 @@ export default function HeroSection() {
 
                 <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/5 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-xs">
+                    <div className="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center font-bold text-xs">
                       📊
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-white">Hesabat & Müştəri Portalı</div>
-                      <div className="text-[11px] text-gray-400">Real vaxt analitika dashboard</div>
+                      <div className="text-xs font-semibold text-white">Hesabat və Müştəri Portalı</div>
+                      <div className="text-xs text-slate-400">Real vaxt analitika dashboard</div>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-blue-400">Hazır</span>
+                  <span className="text-xs font-semibold text-blue-300">Hazır</span>
                 </div>
               </div>
             </div>
 
             {/* Bottom info strip in visual box */}
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
+            <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-blue-400" />
-                Veb Platformalar & Proqram
+                Veb Platformalar və Proqram
               </span>
-              <span className="font-mono text-gray-500">v2.4</span>
+              <span className="font-mono text-slate-400">v2.4</span>
             </div>
           </div>
 
-          {/* Neyrosoft Floating Metric Card at bottom-left */}
-          <div className="card absolute bottom-0 left-0 hidden items-center gap-3 px-5 py-4 lg:flex bg-[#0F172A]/95 backdrop-blur-xl border border-white/15 shadow-2xl z-20">
-            <span className="icon-plate h-11 w-11 text-blue-400">
-              <Sparkles size={22} />
+          {/* Metric Card placed cleanly below mockup (zero occlusion) */}
+          <div className="card flex items-center gap-3 px-5 py-4 bg-[#0F172A]/95 border border-white/15 shadow-lg w-fit">
+            <span className="icon-plate h-10 w-10 text-blue-400 shrink-0">
+              <Sparkles size={20} />
             </span>
             <span>
-              <span className="text-white font-bold block text-2xl leading-none">100%</span>
-              <span className="text-gray-400 mt-1 block text-xs">
+              <span className="text-white font-bold block text-xl leading-none">100%</span>
+              <span className="text-slate-400 mt-1 block text-xs">
                 {locale === 'az' ? 'Fərdi biznes həlli' : 'Custom business solution'}
               </span>
             </span>

@@ -62,25 +62,27 @@ export default function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           
           {/* Dual Pill Language Switcher */}
-          <div className="bg-[#1E293B] border border-white/5 flex items-center rounded-full p-1" role="group" aria-label="Dil seçimi">
+          <div className="bg-[#1E293B] border border-white/5 flex items-center gap-0.5 rounded-full p-1" role="group" aria-label="Dil seçimi">
             <button
               type="button"
+              aria-pressed={locale === 'az'}
               onClick={() => changeLocale('az')}
-              className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${
+              className={`min-h-[36px] min-w-[36px] rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                 locale === 'az'
                   ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-gray-400 hover:text-white'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               AZ
             </button>
             <button
               type="button"
+              aria-pressed={locale === 'en'}
               onClick={() => changeLocale('en')}
-              className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${
+              className={`min-h-[36px] min-w-[36px] rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                 locale === 'en'
                   ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-gray-400 hover:text-white'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               EN

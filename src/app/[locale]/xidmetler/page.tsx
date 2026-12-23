@@ -52,14 +52,13 @@ export default async function ServicesPage({
         
         {/* Page Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="chip mb-4">
-            <span className="bg-blue-500 h-1.5 w-1.5 rounded-full" />
-            <span>{t('title')}</span>
-          </span>
+          <p className="text-blue-400 text-sm font-medium mb-3">
+            {t('title')}
+          </p>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 tracking-tight">
             {t('subtitle')}
           </h1>
-          <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
             {locale === 'en'
               ? 'We build customized software and digital platforms designed to replace manual, repetitive workflows.'
               : 'Gündəlik əl ilə görülən işləri avtomatlaşdırmaq və biznes proseslərinizi sadələşdirmək üçün fərdi həllər hazırlayırıq.'}
@@ -114,7 +113,7 @@ export default async function ServicesPage({
 
               <Link
                 href="/xidmetler/xususi-proqram-teminati"
-                className="btn btn-primary bg-purple-600 hover:bg-purple-500 w-full justify-between py-3.5 px-6"
+                className="btn bg-purple-700 hover:bg-purple-600 text-white w-full justify-between py-3.5 px-6 shadow-lg shadow-black/40"
               >
                 <span>{locale === 'en' ? 'View Custom Software' : 'Xüsusi Proqram Həllərinə Bax'}</span>
                 <ArrowRight size={18} />
@@ -186,17 +185,17 @@ export default async function ServicesPage({
                 className="card p-6 rounded-[24px] flex flex-col justify-between"
               >
                 <div>
-                  <span className={`icon-plate h-12 w-12 rounded-2xl mb-4 ${color}`}>
-                    <Icon size={24} />
-                  </span>
-                  <h3 className="text-lg font-semibold text-white mb-2">
-                    {t(`items.${key}.title`)}
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-4">
+                  <div className="flex items-center gap-3 mb-3">
+                    <Icon size={20} className={`${color} shrink-0`} />
+                    <h3 className="text-lg font-semibold text-white">
+                      {t(`items.${key}.title`)}
+                    </h3>
+                  </div>
+                  <p className="text-slate-400 text-sm leading-relaxed mb-4">
                     {t(`items.${key}.description`)}
                   </p>
                 </div>
-                <div className="pt-3 border-t border-white/5 text-xs text-gray-500">
+                <div className="pt-3 border-t border-white/5 text-xs text-slate-400">
                   {locale === 'en' ? 'Direction in progress' : 'Genişlənməkdə olan sahə'}
                 </div>
               </div>

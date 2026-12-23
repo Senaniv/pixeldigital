@@ -84,21 +84,21 @@ export default function ServicesSection() {
               }`}
             >
               <div>
-                <div className="flex items-center justify-between mb-5">
-                  <span className={`icon-plate h-12 w-12 rounded-2xl ${item.accent} group-hover:scale-105 transition-transform`}>
-                    <Icon size={24} />
-                  </span>
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Icon size={20} className={`${item.accent} shrink-0`} />
+                    <h3 className="text-white text-lg font-semibold leading-snug group-hover:text-blue-400 transition-colors">
+                      {item.title}
+                    </h3>
+                  </div>
                   {item.badge && (
-                    <span className="chip text-[11px] py-0.5 px-2.5 bg-blue-500/10 border-blue-500/20 text-blue-300">
+                    <span className="chip text-xs py-0.5 px-2.5 bg-blue-500/10 border-blue-500/20 text-blue-300 shrink-0">
                       {item.badge}
                     </span>
                   )}
                 </div>
 
-                <h3 className="text-white text-lg font-semibold leading-snug group-hover:text-blue-400 transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-gray-400 mt-2.5 text-sm leading-relaxed">
+                <p className="text-slate-400 text-sm leading-relaxed">
                   {item.description}
                 </p>
               </div>

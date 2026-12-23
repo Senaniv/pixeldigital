@@ -39,24 +39,23 @@ export default async function AboutPage({
       <div className="max-w-6xl mx-auto px-5 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="chip mb-4">
-            <Users size={14} className="text-blue-400" />
-            <span>{t('title')}</span>
-          </span>
+          <p className="text-blue-400 text-sm font-medium mb-3">
+            {t('title')}
+          </p>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight tracking-tight">
             {t('subtitle')}
           </h1>
-          <p className="text-gray-300 text-base sm:text-lg leading-relaxed">
+          <p className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-[60ch] mx-auto">
             {t('description')}
           </p>
         </div>
 
         {/* Story Section */}
-        <div className="card rounded-[28px] p-8 sm:p-12 mb-20 max-w-4xl mx-auto">
+        <div className="card rounded-[28px] p-8 sm:p-12 mb-20 max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
             {locale === 'en' ? 'Our Mission & Story' : 'Missiyamız və Hekayəmiz'}
           </h2>
-          <p className="text-gray-300 leading-relaxed text-base sm:text-lg mb-8">
+          <p className="text-gray-300 leading-relaxed text-base sm:text-lg mb-8 max-w-[62ch]">
             {t('story')}
           </p>
           <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center gap-3 text-blue-300 text-sm">
@@ -89,11 +88,11 @@ export default async function AboutPage({
                   key={idx}
                   className="card card-hover p-6 rounded-2xl"
                 >
-                  <span className="icon-plate h-12 w-12 rounded-xl mb-4 text-blue-400">
-                    <Icon size={22} />
-                  </span>
-                  <h3 className="text-base font-bold text-white mb-2">{val.title}</h3>
-                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">{val.description}</p>
+                  <div className="flex items-center gap-2.5 mb-2.5">
+                    <Icon size={18} className="text-blue-400 shrink-0" />
+                    <h3 className="text-base font-bold text-white">{val.title}</h3>
+                  </div>
+                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">{val.description}</p>
                 </div>
               );
             })}
@@ -102,12 +101,12 @@ export default async function AboutPage({
 
         {/* Team note & CTA */}
         <div className="card rounded-[28px] p-8 sm:p-12 text-center max-w-3xl mx-auto">
-          <span className="icon-plate h-14 w-14 rounded-2xl mx-auto mb-5 text-blue-400">
-            <Users size={26} />
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
-            {locale === 'en' ? 'Agile & Dedicated Team' : 'Çevik və İxtisaslaşmış Komanda'}
-          </h2>
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <Users size={24} className="text-blue-400 shrink-0" />
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              {locale === 'en' ? 'Agile & Dedicated Team' : 'Çevik və İxtisaslaşmış Komanda'}
+            </h2>
+          </div>
           <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-8 max-w-xl mx-auto">
             {t('team_placeholder')}
           </p>

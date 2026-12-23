@@ -26,11 +26,11 @@ export default function AdvantagesSection() {
               className="card card-hover p-6 sm:p-8 rounded-[24px] flex flex-col justify-between"
             >
               <div>
-                <span className="icon-plate h-12 w-12 rounded-2xl mb-5 text-blue-400">
-                  <Icon size={22} />
-                </span>
-                <h3 className="text-white font-semibold text-lg mb-2">{item.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{item.description}</p>
+                <div className="flex items-center gap-3 mb-3">
+                  <Icon size={20} className="text-blue-400 shrink-0" />
+                  <h3 className="text-white font-semibold text-lg">{item.title}</h3>
+                </div>
+                <p className="text-slate-400 text-sm leading-relaxed">{item.description}</p>
               </div>
             </div>
           );

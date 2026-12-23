@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { Code2, ArrowLeft, MessageCircle, Check, Package, ShoppingBag, Users, BarChart3, Sparkles } from 'lucide-react';
+import { ArrowLeft, MessageCircle, Check, Package, ShoppingBag, Users, BarChart3, Sparkles, AlertTriangle } from 'lucide-react';
 import PortfolioGrid from '@/components/portfolio/PortfolioGrid';
 import type { Metadata } from 'next';
 
@@ -56,10 +56,6 @@ export default async function CustomSoftwarePage({
 
         {/* Hero Section */}
         <div className="max-w-3xl mb-16">
-          <span className="chip mb-4">
-            <Code2 size={14} className="text-purple-400" />
-            <span>{locale === 'en' ? 'Custom Software' : 'Xüsusi Proqram Təminatı'}</span>
-          </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight tracking-tight">
             {t('title')}
           </h1>
@@ -95,11 +91,11 @@ export default async function CustomSoftwarePage({
                   key={idx}
                   className="card card-hover p-6 rounded-2xl"
                 >
-                  <span className="icon-plate h-12 w-12 rounded-xl mb-4 text-purple-400">
-                    <Icon size={22} />
-                  </span>
-                  <h3 className="text-base font-bold text-white mb-2">{sol.title}</h3>
-                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">{sol.description}</p>
+                  <div className="flex items-center gap-2.5 mb-2.5">
+                    <Icon size={18} className="text-purple-400 shrink-0" />
+                    <h3 className="text-base font-bold text-white">{sol.title}</h3>
+                  </div>
+                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">{sol.description}</p>
                 </div>
               );
             })}
@@ -171,27 +167,30 @@ export default async function CustomSoftwarePage({
               </a>
             </div>
 
-            {/* Visual preview box */}
-            <div className="rounded-2xl p-6 bg-[#080D1A] border border-white/10 shadow-2xl">
-              <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
+            {/* Visual preview panel (flattened to avoid nested cards) */}
+            <div className="pt-6 lg:pt-0 lg:pl-8 lg:border-l border-white/10">
+              <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-2">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                 </div>
-                <span className="text-xs text-gray-500 font-mono">anbar-panel.local</span>
+                <span className="text-xs text-slate-400 font-mono">anbar-panel.local</span>
               </div>
-              <div className="space-y-3 font-mono text-xs">
-                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/5 flex justify-between items-center">
-                  <span className="text-gray-300">Stok: Məhsul A (SKU-102)</span>
+              <div className="divide-y divide-white/10 font-mono text-xs">
+                <div className="py-3.5 flex justify-between items-center gap-3">
+                  <span className="text-gray-200">Stok: Məhsul A (SKU-102)</span>
                   <span className="text-emerald-400 font-semibold">142 ədəd</span>
                 </div>
-                <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 flex justify-between items-center">
-                  <span className="text-amber-300">⚠️ Məhsul B (SKU-205)</span>
-                  <span className="text-amber-400 font-semibold">3 ədəd (Kritik)</span>
+                <div className="py-3.5 flex justify-between items-center gap-3">
+                  <span className="text-amber-300 inline-flex items-center gap-1.5">
+                    <AlertTriangle size={14} className="shrink-0" />
+                    Məhsul B (SKU-205)
+                  </span>
+                  <span className="text-amber-300 font-semibold">3 ədəd (Kritik)</span>
                 </div>
-                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/5 flex justify-between items-center">
-                  <span className="text-gray-300">Gündəlik çıxış: 34 əməliyyat</span>
+                <div className="py-3.5 flex justify-between items-center gap-3">
+                  <span className="text-gray-200">Gündəlik çıxış: 34 əməliyyat</span>
                   <span className="text-blue-400 font-semibold">Tamamlandı</span>
                 </div>
               </div>

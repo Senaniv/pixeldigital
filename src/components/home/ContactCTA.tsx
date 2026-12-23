@@ -16,17 +16,6 @@ export default function ContactCTA() {
     <section className="mx-auto mt-20 sm:mt-28 max-w-6xl px-5 lg:px-8">
       {/* Neyrosoft 28px Big Card */}
       <div className="bg-[#0F172A] relative overflow-hidden rounded-[28px] border border-white/10 p-8 sm:p-14 text-white shadow-2xl">
-        {/* Subtle grid pattern */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.05]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-          }}
-          aria-hidden="true"
-        />
-
         <div className="relative max-w-2xl">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
             {locale === 'az' ? 'Layihəniz var?' : 'Have a project in mind?'}

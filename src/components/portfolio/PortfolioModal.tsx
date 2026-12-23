@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useId } from 'react';
 import { useTranslations } from 'next-intl';
-import { X, Check, MessageCircle, Code, ShieldCheck } from 'lucide-react';
+import { X, Check, MessageCircle } from 'lucide-react';
 import type { PortfolioItem } from '@/data/types';
 
 interface PortfolioModalProps {
@@ -14,6 +14,7 @@ interface PortfolioModalProps {
 export default function PortfolioModal({ item, locale, onClose }: PortfolioModalProps) {
   const t = useTranslations('portfolio');
   const tCommon = useTranslations('common');
+  const titleId = useId();
 
   const title = locale === 'en' ? item.titleEn : item.titleAz;
   const description = locale === 'en' ? item.descriptionEn : item.descriptionAz;
@@ -46,7 +47,12 @@ export default function PortfolioModal({ item, locale, onClose }: PortfolioModal
       <div className="fixed inset-0" onClick={onClose} />
 
       {/* Modal Card */}
-      <div className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#0F172A] border border-white/15 rounded-2xl shadow-2xl p-6 sm:p-8 text-left">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#0F172A] border border-white/15 rounded-2xl shadow-2xl p-6 sm:p-8 text-left"
+      >
         {/* Header with Close */}
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
           <div>
@@ -55,20 +61,21 @@ export default function PortfolioModal({ item, locale, onClose }: PortfolioModal
                 {categoryLabel} {item.isExample && `· ${t('example_badge')}`}
               </span>
               {item.isExample && (
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-slate-400">
                   ({tCommon('example_note')})
                 </span>
               )}
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white leading-tight">
+            <h2 id={titleId} className="text-xl sm:text-2xl font-bold text-white leading-tight">
               {title}
             </h2>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            aria-label="Close"
-            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors"
+            aria-label={tCommon('close')}
+            className="p-2.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors"
           >
             <X size={20} />
           </button>
@@ -83,9 +90,9 @@ export default function PortfolioModal({ item, locale, onClose }: PortfolioModal
 
         {/* Features Checklist */}
         <div className="py-4 border-t border-white/10">
-          <h4 className="text-sm font-semibold text-gray-200 uppercase tracking-wider mb-3">
+          <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider mb-3">
             {t('features_title')}
-          </h4>
+          </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {features.map((feature, idx) => (
               <div key={idx} className="flex items-start gap-2.5">
@@ -100,9 +107,9 @@ export default function PortfolioModal({ item, locale, onClose }: PortfolioModal
 
         {/* Technologies */}
         <div className="py-4 border-t border-white/10">
-          <h4 className="text-sm font-semibold text-gray-200 uppercase tracking-wider mb-2.5">
+          <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider mb-2.5">
             {t('tech_title')}
-          </h4>
+          </h3>
           <div className="flex flex-wrap gap-2">
             {item.technologies.map((tech) => (
               <span
@@ -118,8 +125,9 @@ export default function PortfolioModal({ item, locale, onClose }: PortfolioModal
         {/* Actions */}
         <div className="pt-6 mt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
+            type="button"
             onClick={onClose}
-            className="w-full sm:w-auto px-5 py-3 text-sm font-medium text-gray-400 hover:text-white rounded-xl hover:bg-white/5 transition-colors"
+            className="w-full sm:w-auto px-5 py-3 text-sm font-medium text-slate-400 hover:text-white rounded-xl hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors"
           >
             {tCommon('close')}
           </button>
@@ -128,7 +136,7 @@ export default function PortfolioModal({ item, locale, onClose }: PortfolioModal
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-green-600 hover:bg-green-500 text-white text-sm font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-green-900/30 hover:scale-[1.02]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-semibold rounded-xl transition-colors duration-200 shadow-lg shadow-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             <MessageCircle size={18} />
             {t('order_btn')}
