@@ -7,30 +7,41 @@ export default function HowWeWorkSection() {
   const steps = t.raw('steps') as { number: string; title: string; description: string }[];
 
   return (
-    <section className="mx-auto mt-20 sm:mt-24 max-w-6xl px-5 lg:px-8">
-      <div className="max-w-2xl">
-        <h2 className="text-white text-2xl sm:text-[2rem] font-bold">{t('title')}</h2>
-        <p className="text-gray-400 mt-3 leading-relaxed text-sm sm:text-base">
-          {t('subtitle')}
-        </p>
-      </div>
-
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {steps.map((step, i) => (
-          <div
-            key={i}
-            className="card p-5 sm:p-6 flex flex-col justify-between hover:border-blue-500/30 transition-all duration-300"
-          >
-            <div>
-              <h3 className="text-white font-semibold text-base mb-2">
-                {step.title}
-              </h3>
-              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                {step.description}
-              </p>
-            </div>
+    <section className="bg-surface border-y-[1.5px] border-ink py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl px-5 lg:px-10">
+        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] items-start">
+          {/* Left Sticky Title */}
+          <div className="lg:sticky lg:top-28">
+            <h2 className="font-display text-ink text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] leading-[1.03]">
+              {t('title')}
+            </h2>
+            <p className="text-ink-soft mt-4 text-base sm:text-lg leading-relaxed max-w-[36ch]">
+              {t('subtitle')}
+            </p>
           </div>
-        ))}
+
+          {/* Right Ruled Process Rows */}
+          <div className="divide-y-[1.5px] divide-ink border-y-[1.5px] border-ink bg-canvas">
+            {steps.map((step, i) => (
+              <div
+                key={step.title}
+                className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-8"
+              >
+                <span className="font-display font-extrabold text-sm text-magenta-deep shrink-0 w-10">
+                  {i + 1}/5
+                </span>
+                <div>
+                  <h3 className="font-display text-ink font-bold text-xl sm:text-2xl mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-ink-soft text-sm sm:text-base leading-relaxed max-w-[56ch]">
+                    {step.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

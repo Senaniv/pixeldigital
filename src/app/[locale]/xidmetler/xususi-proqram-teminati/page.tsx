@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { ArrowLeft, MessageCircle, Check, Package, ShoppingBag, Users, BarChart3, Sparkles, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, MessageCircle, Check, Package, ShoppingBag, Users, BarChart3, AlertTriangle } from 'lucide-react';
 import PortfolioGrid from '@/components/portfolio/PortfolioGrid';
 import type { Metadata } from 'next';
 
@@ -13,11 +13,11 @@ export async function generateMetadata({
   const isEn = locale === 'en';
   return {
     title: isEn
-      ? 'Custom Software Development — Pixel Digital Service'
-      : 'Xüsusi Proqram Təminatı — Pixel Digital Service',
+      ? 'Custom Software | Pixel Digital Service'
+      : 'Xüsusi Proqram Təminatı | Pixel Digital Service',
     description: isEn
       ? 'Custom warehouse systems, CRM, order platforms and business automation software in Baku.'
-      : 'Anbar idarəetmə sistemləri, CRM, sifariş və biznes avtomatlaşdırma proqramları — Bakı.',
+      : 'Anbar idarəetmə sistemləri, CRM, sifariş və biznes avtomatlaşdırma proqramları, Bakı.',
   };
 }
 
@@ -29,12 +29,13 @@ export default async function CustomSoftwarePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const isEn = locale === 'en';
   const t = await getTranslations('service_pages.software');
   const tCommon = await getTranslations('common');
   const tPortfolio = await getTranslations('portfolio');
 
   const whatsappUrl = `${WHATSAPP_BASE}?text=${encodeURIComponent(
-    locale === 'en'
+    isEn
       ? 'Hello, I would like to discuss building Custom Software for my business.'
       : 'Salam, biznesim üçün Xüsusi Proqram Təminatı hazırlanmasını müzakirə etmək istərdim.'
   )}`;
@@ -43,110 +44,94 @@ export default async function CustomSoftwarePage({
   const icons = [Package, ShoppingBag, Users, BarChart3];
 
   return (
-    <div className="pt-10 sm:pt-14 pb-20 bg-canvas min-h-screen">
-      <div className="max-w-6xl mx-auto px-5 lg:px-8">
-        {/* Back Link */}
-        <Link
-          href="/xidmetler"
-          className="btn btn-ink text-xs py-2 px-4 mb-8 inline-flex items-center gap-2"
-        >
+    <div className="py-12 sm:py-16 bg-canvas min-h-screen">
+      <div className="max-w-7xl mx-auto px-5 lg:px-10">
+        <Link href="/xidmetler" className="btn-studio btn-studio-outline text-xs py-2 px-4 mb-10">
           <ArrowLeft size={14} />
           <span>{tCommon('back')}</span>
         </Link>
 
-        {/* Hero Section */}
-        <div className="max-w-3xl mb-16">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight tracking-tight">
+        {/* Bold Cyan Hero Banner */}
+        <div className="bg-cyan-deep text-white border-[1.5px] border-ink rounded-[6px] p-8 sm:p-12 lg:p-14 mb-14">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-5 leading-[1.02] tracking-[-0.03em] max-w-[16ch]">
             {t('title')}
           </h1>
-          <p className="text-gray-300 text-base sm:text-lg leading-relaxed mb-8">
+          <p className="text-white/95 text-base sm:text-xl leading-relaxed mb-8 max-w-[54ch]">
             {t('hero')}
           </p>
-
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary"
+            className="btn-studio btn-studio-light"
           >
             <MessageCircle size={18} />
             <span>{t('cta')}</span>
           </a>
         </div>
 
-        {/* 4 Sub-solutions Cards */}
-        <div className="mb-20">
-          <div className="flex items-center gap-2.5 mb-8">
-            <span className="w-2.5 h-2.5 rounded-full bg-purple-400" />
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              {t('solutions_title')}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {solutions.map((sol, idx) => {
-              const Icon = icons[idx] || Package;
-              return (
-                <div
-                  key={idx}
-                  className="card card-hover p-6 rounded-2xl"
-                >
-                  <div className="flex items-center gap-2.5 mb-2.5">
-                    <Icon size={18} className="text-purple-400 shrink-0" />
-                    <h3 className="text-base font-bold text-white">{sol.title}</h3>
-                  </div>
-                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">{sol.description}</p>
+        {/* 4 Sub-solutions */}
+        <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-ink mb-6">
+          {t('solutions_title')}
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
+          {solutions.map((sol, idx) => {
+            const Icon = icons[idx] || Package;
+            return (
+              <div
+                key={sol.title}
+                className="bg-paper border-[1.5px] border-ink rounded-[6px] p-6"
+              >
+                <div className="flex items-center gap-2.5 mb-2.5">
+                  <Icon size={19} className="text-cyan-deep shrink-0" />
+                  <h3 className="font-display text-base font-bold text-ink">{sol.title}</h3>
                 </div>
-              );
-            })}
-          </div>
+                <p className="text-ink-muted text-sm leading-relaxed">{sol.description}</p>
+              </div>
+            );
+          })}
         </div>
 
         {/* Highlighted Featured Sample: Warehouse Management System */}
-        <div className="card rounded-[28px] p-8 sm:p-12 mb-20 relative overflow-hidden border-purple-500/20 bg-gradient-to-br from-[#131B34] via-surface to-canvas">
-          <div className="flex flex-wrap items-center gap-2.5 mb-6">
-            <span className="chip text-purple-300 border-purple-500/30 bg-purple-500/10">
-              <Sparkles size={12} className="text-purple-400" />
-              <span>{t('featured_title')}</span>
+        <div className="bg-paper border-[1.5px] border-ink rounded-[6px] p-8 sm:p-12 mb-20">
+          <div className="flex flex-wrap items-center gap-2 mb-6">
+            <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 bg-ink text-paper rounded-[3px]">
+              {t('featured_title')}
             </span>
-            <span className="chip text-amber-300 border-amber-500/30 bg-amber-500/10">
-              <span>{tPortfolio('example_badge')}</span>
+            <span className="text-xs font-bold px-2.5 py-1 bg-yellow text-ink rounded-[3px]">
+              {tPortfolio('example_badge')}
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-                {locale === 'en' ? 'Warehouse & Inventory Management System' : 'Anbar və Stok İdarəetmə Sistemi'}
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-ink mb-4">
+                {isEn ? 'Warehouse & Inventory Management System' : 'Anbar və Stok İdarəetmə Sistemi'}
               </h3>
-              <div className="space-y-4 text-sm text-gray-300 mb-6 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-ink-soft mb-6 leading-relaxed">
                 <p>
-                  <strong className="text-white">
-                    {locale === 'en' ? 'The Problem: ' : 'Problem: '}
-                  </strong>
-                  {locale === 'en'
-                    ? 'Manually counting stock in notebook or Excel leads to missing items, discrepancies in records, and slow daily operations.'
+                  <strong className="text-ink">{isEn ? 'The Problem: ' : 'Problem: '}</strong>
+                  {isEn
+                    ? 'Manually counting stock in a notebook or Excel leads to missing items, mismatched records, and hours lost every day.'
                     : 'Dəftərdə və ya Excel-də əl ilə stok saymaq itkilərə, qeydlərdə uyğunsuzluqlara və hər gün saatlarla vaxt itkisinə səbəb olur.'}
                 </p>
                 <p>
-                  <strong className="text-white">
-                    {locale === 'en' ? 'Our Solution: ' : 'Həllimiz: '}
-                  </strong>
-                  {locale === 'en'
-                    ? 'A simple, intuitive web interface allowing staff to register entries/exits in seconds, monitor live inventory, and receive automated notifications when stock is low.'
-                    : 'Sadə, anlaşıqlı veb panel — işçilər bir neçə saniyədə məhsul giriş-çıxışını qeyd edir, rəhbərlik real vaxtda stok sayını görür və məhsul bitəndə avtomatik xəbərdarlıq alır.'}
+                  <strong className="text-ink">{isEn ? 'Our Solution: ' : 'Həllimiz: '}</strong>
+                  {isEn
+                    ? 'A simple web panel where staff log entries/exits in seconds, management sees live stock, and automatic alerts fire before stock runs out.'
+                    : 'Sadə veb panel: işçilər bir neçə saniyədə məhsul giriş-çıxışını qeyd edir, rəhbərlik real vaxtda stok sayını görür və məhsul bitəndə avtomatik xəbərdarlıq alır.'}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
                 {[
-                  locale === 'en' ? 'Real-time stock counting' : 'Real vaxt stok sayımı',
-                  locale === 'en' ? 'Product entry & exit logging' : 'Giriş / çıxış qeydləri',
-                  locale === 'en' ? 'Low stock alert threshold' : 'Minimum say xəbərdarlığı',
-                  locale === 'en' ? 'Excel & PDF report exports' : 'Excel / PDF hesabat ixracı',
-                ].map((f, i) => (
-                  <div key={i} className="flex items-center gap-2 text-xs sm:text-sm text-gray-300">
-                    <Check size={14} className="text-purple-400 shrink-0" />
+                  isEn ? 'Real-time stock counting' : 'Real vaxt stok sayımı',
+                  isEn ? 'Product entry & exit logging' : 'Giriş / çıxış qeydləri',
+                  isEn ? 'Low stock alert threshold' : 'Minimum say xəbərdarlığı',
+                  isEn ? 'Excel & PDF report exports' : 'Excel / PDF hesabat ixracı',
+                ].map((f) => (
+                  <div key={f} className="flex items-center gap-2 text-sm text-ink-soft">
+                    <Check size={15} className="text-cyan-deep shrink-0 stroke-[2.5]" />
                     <span>{f}</span>
                   </div>
                 ))}
@@ -154,76 +139,73 @@ export default async function CustomSoftwarePage({
 
               <a
                 href={`${WHATSAPP_BASE}?text=${encodeURIComponent(
-                  locale === 'en'
+                  isEn
                     ? 'Hello, I want to discuss a Warehouse Management System project.'
                     : 'Salam, Anbar İdarəetmə Sistemi tipli layihə haqqında danışmaq istərdim.'
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary"
+                className="btn-studio btn-studio-ink"
               >
                 <MessageCircle size={18} />
                 <span>{tPortfolio('order_btn')}</span>
               </a>
             </div>
 
-            {/* Visual preview panel (flattened to avoid nested cards) */}
-            <div className="pt-6 lg:pt-0 lg:pl-8 lg:border-l border-white/10">
-              <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-2">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                </div>
-                <span className="text-xs text-slate-400 font-mono">anbar-panel.local</span>
+            {/* Flattened Ledger Preview */}
+            <div className="pt-6 lg:pt-0 lg:pl-10 lg:border-l-[1.5px] border-ink/20">
+              <div className="flex items-center justify-between pb-3 border-b-[1.5px] border-ink mb-1">
+                <span className="font-mono text-xs font-semibold text-ink">anbar-panel.local</span>
+                <span className="text-xs font-bold text-cyan-deep">
+                  {isEn ? 'Live demo' : 'Canlı nümunə'}
+                </span>
               </div>
-              <div className="divide-y divide-white/10 font-mono text-xs">
-                <div className="py-3.5 flex justify-between items-center gap-3">
-                  <span className="text-gray-200">Stok: Məhsul A (SKU-102)</span>
-                  <span className="text-emerald-400 font-semibold">142 ədəd</span>
+              <div className="divide-y divide-ink/15 font-mono text-xs sm:text-sm">
+                <div className="py-4 flex justify-between items-center gap-3">
+                  <span className="text-ink">Məhsul A (SKU-102)</span>
+                  <span className="text-emerald-800 font-semibold bg-emerald-100 px-2.5 py-0.5 rounded-[3px]">
+                    142 ədəd
+                  </span>
                 </div>
-                <div className="py-3.5 flex justify-between items-center gap-3">
-                  <span className="text-amber-300 inline-flex items-center gap-1.5">
-                    <AlertTriangle size={14} className="shrink-0" />
+                <div className="py-4 flex justify-between items-center gap-3">
+                  <span className="text-ink inline-flex items-center gap-1.5">
+                    <AlertTriangle size={15} className="text-magenta-deep shrink-0" />
                     Məhsul B (SKU-205)
                   </span>
-                  <span className="text-amber-300 font-semibold">3 ədəd (Kritik)</span>
+                  <span className="text-ink font-semibold bg-yellow px-2.5 py-0.5 rounded-[3px]">
+                    3 ədəd · Kritik
+                  </span>
                 </div>
-                <div className="py-3.5 flex justify-between items-center gap-3">
-                  <span className="text-gray-200">Gündəlik çıxış: 34 əməliyyat</span>
-                  <span className="text-blue-400 font-semibold">Tamamlandı</span>
+                <div className="py-4 flex justify-between items-center gap-3">
+                  <span className="text-ink">Gündəlik çıxış: 34</span>
+                  <span className="text-cyan-deep font-semibold">Tamamlandı</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Portfolio Samples Grid */}
-        <div className="mb-20">
+        <div className="mb-16">
           <div className="mb-8">
-            <h2 className="text-2xl font-bold text-white mb-2">
-              {locale === 'en' ? 'Custom Software Examples' : 'Xüsusi Proqram Nümunələri'}
+            <h2 className="font-display text-3xl font-extrabold text-ink mb-2">
+              {isEn ? 'Custom Software Examples' : 'Xüsusi Proqram Nümunələri'}
             </h2>
-            <p className="text-gray-400 text-sm">
-              {locale === 'en'
+            <p className="text-ink-soft text-sm sm:text-base">
+              {isEn
                 ? 'Sample concepts demonstrating our software development capabilities.'
                 : 'Proqram təminatı imkanlarımızı nümayiş etdirən nümunə konseptlər.'}
             </p>
           </div>
-
           <PortfolioGrid locale={locale} initialFilter="software" hideFilter={true} />
         </div>
 
-        {/* Pricing Note & Final CTA */}
-        <div className="card rounded-[28px] p-8 sm:p-12 text-center max-w-3xl mx-auto border-purple-500/20">
-          <p className="text-gray-300 text-base leading-relaxed mb-6">
-            {t('pricing_note')}
-          </p>
+        <div className="bg-ink text-paper rounded-[6px] p-8 sm:p-12 text-center max-w-3xl mx-auto">
+          <p className="text-slate-200 text-lg mb-6">{t('pricing_note')}</p>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary"
+            className="btn-studio btn-studio-light"
           >
             <MessageCircle size={18} />
             <span>{t('cta')}</span>

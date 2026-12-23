@@ -4,43 +4,48 @@ import { useLocale } from 'next-intl';
 
 export default function StatsSection() {
   const locale = useLocale();
+  const isEn = locale === 'en';
 
   const stats = [
     {
       value: '24',
       unit: 'h',
-      label: locale === 'az' ? 'Cavab müddəti' : 'Response time',
+      label: isEn ? 'Response & proposal' : 'Cavab və ilkin təklif',
+      accent: 'bg-magenta',
     },
     {
       value: '100',
       unit: '%',
-      label: locale === 'az' ? 'Fərdi yanaşma' : 'Tailored solutions',
+      label: isEn ? 'Built around your workflow' : 'Şablonsuz fərdi həll',
+      accent: 'bg-yellow',
     },
     {
-      value: '0',
+      value: 'AZ/EN',
       unit: '',
-      label: locale === 'az' ? 'Təkrarlanan əl işi' : 'Manual repetitive work',
+      label: isEn ? 'Bilingual ready systems' : 'İkidilli hazır interfeys',
+      accent: 'bg-cyan',
     },
     {
       value: '∞',
       unit: '',
-      label: locale === 'az' ? 'Təhvildən sonra dəstək' : 'Support after delivery',
+      label: isEn ? 'Support after delivery' : 'Təhvildən sonra dəstək',
+      accent: 'bg-ink',
     },
   ];
 
   return (
-    <section className="mx-auto max-w-6xl px-5 lg:px-8 mt-2 sm:mt-6">
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {stats.map((stat, idx) => (
-          <div
-            key={idx}
-            className="card px-5 py-6 sm:px-6 sm:py-7 text-center hover:border-white/20 transition-all duration-300"
-          >
-            <p className="text-white text-3xl sm:text-4xl lg:text-[2.65rem] leading-none font-bold tabular-nums">
-              {stat.value}
-              {stat.unit && <span className="text-blue-500 font-semibold">{stat.unit}</span>}
-            </p>
-            <p className="text-gray-400 mt-3 text-xs sm:text-sm leading-snug">
+    <section className="bg-paper border-b-[1.5px] border-ink">
+      <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-ink/15">
+        {stats.map((stat) => (
+          <div key={stat.label} className="px-5 py-7 sm:px-8 sm:py-9 flex flex-col justify-between gap-3">
+            <div className="flex items-center justify-between">
+              <p className="font-display text-ink text-3xl sm:text-4xl font-extrabold leading-none tracking-[-0.03em] tabular-nums">
+                {stat.value}
+                {stat.unit && <span className="text-magenta-deep">{stat.unit}</span>}
+              </p>
+              <span className={`h-3 w-3 shrink-0 ${stat.accent}`} aria-hidden="true" />
+            </div>
+            <p className="text-ink-muted text-xs sm:text-sm font-medium leading-snug">
               {stat.label}
             </p>
           </div>

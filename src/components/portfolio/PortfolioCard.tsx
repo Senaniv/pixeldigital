@@ -16,85 +16,71 @@ export default function PortfolioCard({ item, locale }: PortfolioCardProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const title = locale === 'en' ? item.titleEn : item.titleAz;
-  const description = locale === 'en' ? item.descriptionEn : item.descriptionAz;
-  const categoryLabel =
-    item.category === 'web'
-      ? locale === 'en' ? 'Web Platform' : 'Veb platforma'
-      : locale === 'en' ? 'Custom Software' : 'Xüsusi proqram';
+  const isWeb = item.category === 'web';
+  const categoryLabel = isWeb
+    ? locale === 'en' ? 'Web Platform' : 'Veb platforma'
+    : locale === 'en' ? 'Custom Software' : 'Xüsusi proqram';
+
+  const headerTone = isWeb ? 'bg-cyan-deep text-white' : 'bg-ink text-paper';
+  const accentStrip = isWeb ? 'bg-yellow' : 'bg-magenta';
 
   return (
     <>
-      <div
+      <button
+        type="button"
         onClick={() => setIsOpen(true)}
-        className="card card-hover group block overflow-hidden rounded-[24px] cursor-pointer"
+        className="px-frame px-frame-hover group text-left rounded-[6px] overflow-hidden flex flex-col w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-deep"
       >
-        {/* Neyrosoft aspect-16/10 visual box */}
-        <div className="relative aspect-16/10 w-full overflow-hidden bg-gradient-to-br from-surface via-[#121D38] to-canvas border-b border-white/10 p-5 flex flex-col justify-between">
-          
-          {/* Subtle grid pattern */}
-          <div
-            className="absolute inset-0 opacity-15 pointer-events-none"
-            style={{
-              backgroundImage: 'radial-gradient(#3B82F6 1.2px, transparent 1.2px)',
-              backgroundSize: '16px 16px',
-            }}
-          />
-
-          {/* Top badges */}
-          <div className="relative z-10 flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-gray-200 border border-white/10 backdrop-blur-md">
+        {/* Top Colorfield Preview Banner */}
+        <div className={`relative w-full aspect-[16/10] ${headerTone} p-5 flex flex-col justify-between overflow-hidden`}>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider bg-white/15 px-2.5 py-1 rounded-[3px]">
               {categoryLabel}
             </span>
-
             {item.isExample && (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 backdrop-blur-md">
+              <span className="text-xs font-bold bg-yellow text-ink px-2.5 py-1 rounded-[3px]">
                 {t('example_badge')}
               </span>
             )}
           </div>
 
-          {/* Center Graphic representation */}
-          <div className="relative z-10 mx-auto w-full max-w-[280px] bg-canvas/90 rounded-xl p-3.5 border border-white/10 shadow-xl transition-transform duration-500 group-hover:scale-[1.04]">
-            <div className="flex items-center gap-1.5 mb-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-              <span className="ml-2 text-xs text-slate-400 font-mono truncate">
-                {item.id}.pixel-digital.az
-              </span>
+          {/* Crisp UI Schematic Preview (flat, zero nested box border soup) */}
+          <div className="space-y-2 my-auto pt-4">
+            <div className="flex items-center gap-2 text-xs font-mono opacity-80">
+              <span className={`h-2.5 w-2.5 ${accentStrip}`} aria-hidden="true" />
+              <span className="truncate">{item.id}.pixel-digital.az</span>
             </div>
-            <div className="space-y-1.5">
-              <div className="h-2 w-4/5 bg-blue-500/40 rounded" />
-              <div className="h-2 w-3/5 bg-purple-500/30 rounded" />
+            <div className="h-2.5 w-4/5 bg-white/90 rounded-[2px]" />
+            <div className="h-2 w-3/5 bg-white/40 rounded-[2px]" />
+            <div className="pt-2 flex gap-1.5">
+              <div className="h-5 w-14 bg-white/20 rounded-[2px]" />
+              <div className="h-5 w-10 bg-white/20 rounded-[2px]" />
+              <div className="h-5 w-12 bg-white/20 rounded-[2px]" />
             </div>
           </div>
 
-          {/* Bottom tag inside graphic */}
-          <div className="relative z-10 flex items-center gap-1.5 text-xs text-slate-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
-            <span>{item.technologies.slice(0, 3).join(' • ')}</span>
+          <div className="text-xs font-mono opacity-80 truncate">
+            {item.technologies.slice(0, 3).join(' · ')}
           </div>
         </div>
 
-        {/* Neyrosoft Card Bottom strip */}
-        <div className="flex items-center justify-between gap-3 p-5 sm:p-6">
+        {/* Crisp Alabaster Meta Footer */}
+        <div className="bg-paper p-5 flex items-center justify-between gap-3 w-full">
           <div className="min-w-0 flex-1">
-            <h3 className="text-white truncate text-base font-semibold group-hover:text-blue-400 transition-colors">
+            <h3 className="font-display text-ink truncate text-lg font-bold group-hover:text-magenta-deep transition-colors">
               {title}
             </h3>
-            <p className="text-gray-400 mt-1 truncate text-xs sm:text-sm">
+            <p className="text-ink-muted mt-1 truncate text-xs font-medium">
               {item.isExample ? `${categoryLabel} · ${t('example_badge')}` : categoryLabel}
             </p>
           </div>
 
-          {/* Circular Neyrosoft arrow plate */}
-          <span className="icon-plate h-10 w-10 rounded-full shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center border-[1.5px] border-ink bg-canvas text-ink rounded-[4px] group-hover:bg-ink group-hover:text-paper transition-colors">
             <ArrowUpRight size={18} />
           </span>
         </div>
-      </div>
+      </button>
 
-      {/* Modal Dialog */}
       {isOpen && (
         <PortfolioModal
           item={item}

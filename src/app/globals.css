@@ -2,214 +2,178 @@
 
 @theme inline {
   --color-canvas: var(--canvas);
+  --color-paper: var(--paper);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-signal: var(--signal);
-  --color-signal-hover: var(--signal-hover);
+  --color-surface-warm: var(--surface-warm);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-magenta: var(--magenta);
+  --color-magenta-deep: var(--magenta-deep);
+  --color-cyan: var(--cyan);
+  --color-cyan-deep: var(--cyan-deep);
+  --color-yellow: var(--yellow);
+  --color-navy: var(--navy);
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-golos), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 :root {
-  --background: #0A0F1E;
-  --foreground: #F8FAFC;
-  --canvas: #0A0F1E;
-  --surface: #0F172A;
-  --surface-2: #1E293B;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --signal: #2563EB;
-  --signal-hover: #1D4ED8;
-  --signal-soft: rgba(37, 99, 235, 0.14);
-  --text-body: #F8FAFC;
-  --text-muted: #94A3B8;
+  --canvas: #F4F5F8;
+  --paper: #FFFFFF;
+  --surface: #E9ECF2;
+  --surface-warm: #DFE3EC;
+  --ink: #14203B;
+  --ink-soft: #2A3958;
+  --ink-muted: #4A5873;
+  --line: rgba(20, 32, 59, 0.14);
+  --line-strong: #14203B;
+  --navy: #1B2D52;
+  --magenta: #E51C6D;
+  --magenta-deep: #C4125A;
+  --cyan: #0086B3;
+  --cyan-deep: #005A78;
+  --yellow: #F7C618;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--canvas);
+  color: var(--ink);
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--canvas);
+  color: var(--ink);
   overflow-x: hidden;
-  font-family: inherit;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
 }
 
 p {
   text-wrap: pretty;
 }
 
-html {
-  scroll-behavior: smooth;
+::selection {
+  background-color: var(--yellow);
+  color: var(--ink);
 }
 
-/* Neyrosoft Custom Utilities */
-.card {
-  background-color: rgba(15, 23, 42, 0.7);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  backdrop-filter: blur(16px);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.card-hover:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-3px);
-  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.5);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  padding: 0.35rem 0.9rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  background-color: var(--surface-2);
-  border: 1px solid var(--line);
-  color: var(--text-muted);
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  font-weight: 600;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.5rem;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-}
-
-.btn-primary {
-  background-color: var(--signal);
-  color: #FFFFFF;
-  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.5);
-}
-.btn-primary:hover {
-  background-color: var(--signal-hover);
-  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.65);
-  transform: translateY(-1px);
-}
-
-.btn-ink {
-  background-color: var(--surface-2);
-  color: var(--text-body);
-  border: 1px solid var(--line);
-}
-.btn-ink:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: var(--line-strong);
-  transform: translateY(-1px);
-}
-
-.btn-outline {
-  background-color: transparent;
-  color: var(--text-body);
-  border: 1px solid var(--line);
-}
-.btn-outline:hover {
-  background-color: var(--surface-2);
-  border-color: var(--line-strong);
-}
-
-.icon-plate {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 16px;
-  background-color: var(--surface-2);
-  color: var(--signal);
-  border: 1px solid var(--line);
-  transition: all 0.2s ease;
-}
-
-.nav-pill {
-  border-radius: 9999px;
-  padding: 0.45rem 1rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  transition: all 0.2s ease;
-}
-.nav-pill:hover {
-  color: var(--text-body);
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-/* Neyrosoft SVG Circuit Trace Animation */
-@keyframes traceAnim {
-  0% {
-    stroke-dashoffset: var(--trace-length, 800);
-    opacity: 0;
+/* Architectural Studio Surfaces & Buttons inside @layer components so Tailwind utilities (hidden, bg-*, etc.) always win */
+@layer components {
+  .px-frame {
+    background-color: var(--paper);
+    border: 1.5px solid var(--ink);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.2s ease;
   }
-  15% {
-    opacity: 0.9;
+
+  .px-frame-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -16px rgba(20, 32, 59, 0.28);
   }
-  85% {
-    opacity: 0.9;
+
+  .btn-studio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    padding: 0.875rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.2s ease;
+    text-decoration: none;
   }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0.2;
+
+  .btn-studio:focus-visible {
+    outline: 2px solid var(--cyan-deep);
+    outline-offset: 2px;
+  }
+
+  .btn-studio-ink {
+    background-color: var(--ink);
+    color: var(--paper);
+    border: 1.5px solid var(--ink);
+  }
+  .btn-studio-ink:hover {
+    background-color: var(--magenta-deep);
+    border-color: var(--magenta-deep);
+    transform: translateY(-1px);
+  }
+
+  .btn-studio-magenta {
+    background-color: var(--magenta-deep);
+    color: #FFFFFF;
+    border: 1.5px solid var(--magenta-deep);
+  }
+  .btn-studio-magenta:hover {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  .btn-studio-outline {
+    background-color: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+  .btn-studio-outline:hover {
+    background-color: var(--surface);
+    transform: translateY(-1px);
+  }
+
+  .btn-studio-light {
+    background-color: var(--paper);
+    color: var(--ink);
+    border: 1.5px solid var(--paper);
+  }
+  .btn-studio-light:hover {
+    background-color: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--ink);
+    transform: translateY(-1px);
   }
 }
 
-@keyframes nodePulseAnim {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  50% {
-    transform: scale(1.3);
-    opacity: 1;
-  }
-}
-
-.animate-trace {
-  stroke-dasharray: var(--trace-length, 800);
-  stroke-dashoffset: var(--trace-length, 800);
-  animation: traceAnim 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.animate-node {
-  animation: nodePulseAnim 2.5s ease-in-out infinite;
-  transform-origin: center;
-}
-
-/* Custom scrollbar */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0A0F1E;
+  background: var(--surface);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
-  border-radius: 4px;
+  background: #B9B4A5;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--ink-muted);
 }
 
+/* Accessible Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  .animate-trace {
-    animation: none;
-    stroke-dashoffset: 0;
-    opacity: 0.4;
-  }
-
-  .animate-node {
-    animation: none;
-    opacity: 0.8;
-  }
-
-  .card-hover:hover,
-  .btn-primary:hover,
-  .btn-ink:hover {
+  .px-frame-hover:hover,
+  .btn-studio-ink:hover,
+  .btn-studio-magenta:hover,
+  .btn-studio-outline:hover,
+  .btn-studio-light:hover {
     transform: none;
   }
 }

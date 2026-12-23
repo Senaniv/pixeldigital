@@ -1,38 +1,36 @@
 'use client';
 
-import { useTranslations, useLocale } from 'next-intl';
+import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { portfolioItems } from '@/data/portfolio';
 import PortfolioCard from '@/components/portfolio/PortfolioCard';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function PortfolioPreview() {
-  const t = useTranslations('portfolio');
   const locale = useLocale();
+  const isEn = locale === 'en';
   const featured = portfolioItems.slice(0, 3);
 
   return (
-    <section className="mx-auto mt-20 sm:mt-24 max-w-6xl px-5 lg:px-8">
-      {/* Neyrosoft Header */}
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+    <section className="mx-auto max-w-7xl px-5 lg:px-10 py-20 sm:py-24">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-12">
         <div className="max-w-2xl">
-          <h2 className="text-white text-2xl sm:text-[2rem] font-bold">
-            {locale === 'az' ? 'Son işlərimiz' : 'Recent projects'}
+          <h2 className="font-display text-ink text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em]">
+            {isEn ? 'Selected examples' : 'Nümunə işlərimiz'}
           </h2>
-          <p className="text-gray-400 mt-3 leading-relaxed max-w-xl text-sm sm:text-base">
-            {locale === 'az'
-              ? 'Biznes proseslərini sadələşdirən platforma və xüsusi proqram nümunələrimiz.'
-              : 'Our platform and custom software implementations that streamline business workflows.'}
+          <p className="text-ink-soft mt-3 text-base sm:text-lg leading-relaxed max-w-[52ch]">
+            {isEn
+              ? 'Concept web platforms and business systems showing how we structure real workflows.'
+              : 'Biznes proseslərini sadələşdirən platforma və proqram konseptlərimiz.'}
           </p>
         </div>
-        <div className="shrink-0">
-          <Link href="/portfolio" className="btn btn-outline text-xs sm:text-sm">
-            {locale === 'az' ? 'Hamısına bax' : 'View all'}
-          </Link>
-        </div>
+        <Link href="/portfolio" className="btn-studio btn-studio-outline shrink-0 text-sm">
+          <span>{isEn ? 'View portfolio' : 'Hamısına bax'}</span>
+          <ArrowUpRight size={16} />
+        </Link>
       </div>
 
-      {/* Grid */}
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {featured.map((item) => (
           <PortfolioCard key={item.id} item={item} locale={locale} />
         ))}

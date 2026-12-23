@@ -13,11 +13,11 @@ export async function generateMetadata({
   const isEn = locale === 'en';
   return {
     title: isEn
-      ? 'Web Platforms Development — Pixel Digital Service'
-      : 'Veb Platformaların Hazırlanması — Pixel Digital Service',
+      ? 'Web Platforms | Pixel Digital Service'
+      : 'Veb Platformalar | Pixel Digital Service',
     description: isEn
       ? 'Custom web platforms, admin panels, customer portals, and SaaS solutions in Baku.'
-      : 'Fərdi veb platformalar, admin panellər, müştəri portalları və SaaS həlləri — Bakı.',
+      : 'Fərdi veb platformalar, admin panellər, müştəri portalları və SaaS həlləri, Bakı.',
   };
 }
 
@@ -43,73 +43,62 @@ export default async function WebPlatformsPage({
   const featureIcons = [Smartphone, Search, Zap, Shield];
 
   return (
-    <div className="pt-10 sm:pt-14 pb-20 bg-canvas min-h-screen">
-      <div className="max-w-6xl mx-auto px-5 lg:px-8">
-        {/* Back Link */}
-        <Link
-          href="/xidmetler"
-          className="btn btn-ink text-xs py-2 px-4 mb-8 inline-flex items-center gap-2"
-        >
+    <div className="py-12 sm:py-16 bg-canvas min-h-screen">
+      <div className="max-w-7xl mx-auto px-5 lg:px-10">
+        <Link href="/xidmetler" className="btn-studio btn-studio-outline text-xs py-2 px-4 mb-10">
           <ArrowLeft size={14} />
           <span>{tCommon('back')}</span>
         </Link>
 
-        {/* Hero Section */}
-        <div className="max-w-3xl mb-16">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight tracking-tight">
+        {/* Bold Yellow Hero Banner */}
+        <div className="bg-yellow text-ink border-[1.5px] border-ink rounded-[6px] p-8 sm:p-12 lg:p-14 mb-14">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-5 leading-[1.02] tracking-[-0.03em] max-w-[16ch]">
             {t('title')}
           </h1>
-          <p className="text-gray-300 text-base sm:text-lg leading-relaxed mb-8">
+          <p className="text-ink/90 text-base sm:text-xl leading-relaxed mb-8 max-w-[52ch]">
             {t('hero')}
           </p>
-
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary"
+            className="btn-studio btn-studio-ink"
           >
             <MessageCircle size={18} />
             <span>{t('cta')}</span>
           </a>
         </div>
 
-        {/* What's Included & Features */}
+        {/* Includes & Features */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
-          {/* Includes Card */}
-          <div className="card p-7 sm:p-8 rounded-[28px]">
-            <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-400" />
-              <span>{t('includes_title')}</span>
+          <div className="bg-paper border-[1.5px] border-ink rounded-[6px] p-7 sm:p-9">
+            <h2 className="font-display text-2xl font-extrabold text-ink mb-6">
+              {t('includes_title')}
             </h2>
-            <div className="space-y-3.5">
-              {includes.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-3">
-                  <div className="mt-0.5 w-5 h-5 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
-                    <Check size={12} strokeWidth={3} />
-                  </div>
-                  <span className="text-gray-300 text-sm sm:text-base">{item}</span>
-                </div>
+            <ul className="space-y-3.5">
+              {includes.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <Check size={17} className="text-cyan-deep mt-0.5 shrink-0 stroke-[2.5]" />
+                  <span className="text-ink-soft text-base">{item}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          {/* Features Card */}
-          <div className="card p-7 sm:p-8 rounded-[28px]">
-            <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-400" />
-              <span>{t('features_title')}</span>
+          <div className="bg-paper border-[1.5px] border-ink rounded-[6px] p-7 sm:p-9">
+            <h2 className="font-display text-2xl font-extrabold text-ink mb-6">
+              {t('features_title')}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {features.map((feat, idx) => {
                 const Icon = featureIcons[idx] || Zap;
                 return (
-                  <div key={idx} className="pt-2">
+                  <div key={feat.title}>
                     <div className="flex items-center gap-2.5 mb-2">
-                      <Icon size={18} className="text-blue-400 shrink-0" />
-                      <h3 className="text-white font-semibold text-sm">{feat.title}</h3>
+                      <Icon size={18} className="text-magenta-deep shrink-0" />
+                      <h3 className="font-display text-ink font-bold text-base">{feat.title}</h3>
                     </div>
-                    <p className="text-slate-400 text-xs leading-relaxed">{feat.description}</p>
+                    <p className="text-ink-muted text-sm leading-relaxed">{feat.description}</p>
                   </div>
                 );
               })}
@@ -117,13 +106,12 @@ export default async function WebPlatformsPage({
           </div>
         </div>
 
-        {/* Portfolio Samples for Web Platforms */}
         <div className="mb-16">
           <div className="mb-8">
-            <h2 className="text-2xl font-bold text-white mb-2">
+            <h2 className="font-display text-3xl font-extrabold text-ink mb-2">
               {locale === 'en' ? 'Example Web Platform Projects' : 'Veb Platforma Nümunələri'}
             </h2>
-            <p className="text-gray-400 text-sm">
+            <p className="text-ink-soft text-sm sm:text-base">
               {locale === 'en'
                 ? 'Sample concepts demonstrating our platform capabilities.'
                 : 'Platforma imkanlarımızı nümayiş etdirən nümunə konseptlər.'}
@@ -133,16 +121,13 @@ export default async function WebPlatformsPage({
           <PortfolioGrid locale={locale} initialFilter="web" hideFilter={true} />
         </div>
 
-        {/* Pricing Note & Final CTA */}
-        <div className="card rounded-[28px] p-8 sm:p-12 text-center max-w-3xl mx-auto border-blue-500/20">
-          <p className="text-gray-300 text-base mb-6">
-            {t('pricing_note')}
-          </p>
+        <div className="bg-ink text-paper rounded-[6px] p-8 sm:p-12 text-center max-w-3xl mx-auto">
+          <p className="text-slate-200 text-lg mb-6">{t('pricing_note')}</p>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary"
+            className="btn-studio btn-studio-light"
           >
             <MessageCircle size={18} />
             <span>{t('cta')}</span>

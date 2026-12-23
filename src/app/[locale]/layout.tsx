@@ -1,17 +1,30 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Sans } from 'next/font/google';
+import { Bricolage_Grotesque, Golos_Text, JetBrains_Mono } from 'next/font/google';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getMessages } from 'next-intl/server';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp';
 import '../globals.css';
 
-const ibmPlexSans = IBM_Plex_Sans({
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-bricolage',
+});
+
+const golos = Golos_Text({
   subsets: ['latin', 'latin-ext'],
   weight: ['400', '500', '600', '700'],
+  variable: '--font-golos',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jetbrains',
 });
 
 export async function generateMetadata({
@@ -23,11 +36,11 @@ export async function generateMetadata({
   const isEn = locale === 'en';
   return {
     title: isEn
-      ? 'Pixel Digital Service — Automated Business Solutions'
-      : 'Pixel Digital Service — Avtomatik Biznes Həlləri',
+      ? 'Pixel Digital Service | Automated Business Solutions'
+      : 'Pixel Digital Service | Avtomatik Biznes Həlləri',
     description: isEn
-      ? 'We build automated solutions for the repetitive tasks that wear you down. Web platforms, custom software — Baku.'
-      : 'Gündəlik təkrarlanan işlərə avtomatik həllər hazırlayırıq. Veb platformalar, xüsusi proqram — Bakı.',
+      ? 'We build automated solutions for the repetitive tasks that wear you down. Web platforms and custom software in Baku.'
+      : 'Gündəlik təkrarlanan işlərə avtomatik həllər hazırlayırıq. Veb platformalar və xüsusi proqram təminatı, Bakı.',
     keywords: isEn
       ? ['web platform development baku', 'custom software baku', 'warehouse management software', 'business automation']
       : ['veb platforma hazırlanması bakı', 'xüsusi proqram təminatı', 'anbar idarəetmə proqramı', 'biznes avtomatlaşdırma'],
@@ -58,8 +71,11 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
-      <body className={`${ibmPlexSans.className} antialiased bg-canvas text-white`}>
+    <html
+      lang={locale}
+      className={`${bricolage.variable} ${golos.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="antialiased bg-canvas text-ink font-sans">
         <NextIntlClientProvider messages={messages}>
           <Header />
           <main>{children}</main>

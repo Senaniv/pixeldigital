@@ -24,7 +24,6 @@ export default function PortfolioModal({ item, locale, onClose }: PortfolioModal
       ? locale === 'en' ? 'Web Platform' : 'Veb platforma'
       : locale === 'en' ? 'Custom Software' : 'Xüsusi proqram təminatı';
 
-  // WhatsApp order message
   const whatsappMsg =
     locale === 'en'
       ? encodeURIComponent(`Hello, I would like to discuss ordering a project like "${item.titleEn}".`)
@@ -32,7 +31,6 @@ export default function PortfolioModal({ item, locale, onClose }: PortfolioModal
 
   const whatsappUrl = `https://wa.me/994558121400?text=${whatsappMsg}`;
 
-  // Close on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -42,79 +40,72 @@ export default function PortfolioModal({ item, locale, onClose }: PortfolioModal
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-fadeIn">
-      {/* Background click to close */}
-      <div className="fixed inset-0" onClick={onClose} />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/70 backdrop-blur-sm">
+      <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
-      {/* Modal Card */}
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-surface border border-white/15 rounded-2xl shadow-2xl p-6 sm:p-8 text-left"
+        className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-canvas border-2 border-ink rounded-[6px] shadow-2xl p-6 sm:p-8 text-left"
       >
-        {/* Header with Close */}
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+        <div className="flex items-start justify-between gap-4 pb-5 border-b-[1.5px] border-ink">
           <div>
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                {categoryLabel} {item.isExample && `· ${t('example_badge')}`}
+            <div className="flex flex-wrap items-center gap-2 mb-2.5">
+              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 bg-ink text-paper rounded-[3px]">
+                {categoryLabel}
               </span>
               {item.isExample && (
-                <span className="text-xs text-slate-400">
-                  ({tCommon('example_note')})
+                <span className="text-xs font-bold px-2.5 py-1 bg-yellow text-ink rounded-[3px]">
+                  {t('example_badge')}
                 </span>
               )}
             </div>
-            <h2 id={titleId} className="text-xl sm:text-2xl font-bold text-white leading-tight">
+            <h2 id={titleId} className="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-tight">
               {title}
             </h2>
+            {item.isExample && (
+              <p className="text-xs text-ink-muted mt-1.5">{tCommon('example_note')}</p>
+            )}
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label={tCommon('close')}
-            className="p-2.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors"
+            className="p-2 border-[1.5px] border-ink bg-paper text-ink rounded-[4px] hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-deep transition-colors"
           >
             <X size={20} />
           </button>
         </div>
 
-        {/* Description */}
         <div className="py-5">
-          <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
-            {description}
-          </p>
+          <p className="text-ink-soft text-base leading-relaxed">{description}</p>
         </div>
 
-        {/* Features Checklist */}
-        <div className="py-4 border-t border-white/10">
-          <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider mb-3">
+        <div className="py-5 border-t border-ink/15">
+          <h3 className="font-display text-sm font-bold text-ink uppercase tracking-wider mb-3">
             {t('features_title')}
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {features.map((feature, idx) => (
-              <div key={idx} className="flex items-start gap-2.5">
-                <div className="mt-0.5 w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
-                  <Check size={11} strokeWidth={3} />
-                </div>
-                <span className="text-sm text-gray-300 leading-snug">{feature}</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {features.map((feature) => (
+              <div key={feature} className="flex items-start gap-2.5">
+                <Check size={16} className="text-cyan-deep mt-0.5 shrink-0 stroke-[2.5]" />
+                <span className="text-sm text-ink-soft leading-snug">{feature}</span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Technologies */}
-        <div className="py-4 border-t border-white/10">
-          <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider mb-2.5">
+        <div className="py-5 border-t border-ink/15">
+          <h3 className="font-display text-sm font-bold text-ink uppercase tracking-wider mb-3">
             {t('tech_title')}
           </h3>
           <div className="flex flex-wrap gap-2">
             {item.technologies.map((tech) => (
               <span
                 key={tech}
-                className="text-xs font-medium px-3 py-1 rounded-lg bg-white/5 text-gray-300 border border-white/10"
+                className="text-xs font-mono font-medium px-3 py-1 bg-surface text-ink border border-ink/20 rounded-[4px]"
               >
                 {tech}
               </span>
@@ -122,12 +113,11 @@ export default function PortfolioModal({ item, locale, onClose }: PortfolioModal
           </div>
         </div>
 
-        {/* Actions */}
-        <div className="pt-6 mt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="pt-6 border-t-[1.5px] border-ink flex flex-col sm:flex-row items-center justify-between gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:w-auto px-5 py-3 text-sm font-medium text-slate-400 hover:text-white rounded-xl hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors"
+            className="btn-studio btn-studio-outline w-full sm:w-auto text-sm py-3"
           >
             {tCommon('close')}
           </button>
@@ -136,10 +126,10 @@ export default function PortfolioModal({ item, locale, onClose }: PortfolioModal
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-semibold rounded-xl transition-colors duration-200 shadow-lg shadow-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            className="btn-studio btn-studio-magenta w-full sm:w-auto text-sm py-3"
           >
             <MessageCircle size={18} />
-            {t('order_btn')}
+            <span>{t('order_btn')}</span>
           </a>
         </div>
       </div>

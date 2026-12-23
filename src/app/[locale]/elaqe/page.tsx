@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { MessageCircle, Clock, Send, Mail } from 'lucide-react';
+import { MessageCircle, Clock, ArrowUpRight } from 'lucide-react';
 import InstagramIcon from '@/components/ui/InstagramIcon';
 import ContactForm from '@/components/ui/ContactForm';
 import type { Metadata } from 'next';
@@ -13,8 +13,8 @@ export async function generateMetadata({
   const isEn = locale === 'en';
   return {
     title: isEn
-      ? 'Contact Us — Pixel Digital Service'
-      : 'Əlaqə — Pixel Digital Service',
+      ? 'Contact | Pixel Digital Service'
+      : 'Əlaqə | Pixel Digital Service',
     description: isEn
       ? 'Get in touch with Pixel Digital Service. Direct WhatsApp consultation and project requests.'
       : 'Pixel Digital Service ilə əlaqə saxlayın. Birbaşa WhatsApp məsləhəti və layihə müraciəti.',
@@ -30,94 +30,92 @@ export default async function ContactPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const isEn = locale === 'en';
   const t = await getTranslations('contact');
 
   return (
-    <div className="pt-10 sm:pt-14 pb-20 bg-canvas min-h-screen">
-      <div className="max-w-6xl mx-auto px-5 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <p className="text-blue-400 text-sm font-medium mb-3">
-            {locale === 'en' ? 'Contact' : 'Əlaqə'}
-          </p>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight tracking-tight">
+    <div className="py-14 sm:py-20 bg-canvas min-h-screen">
+      <div className="max-w-7xl mx-auto px-5 lg:px-10">
+        <div className="max-w-3xl mb-14 pb-8 border-b-[1.5px] border-ink">
+          <div className="flex gap-2 mb-5" aria-hidden="true">
+            <span className="h-3 w-3 bg-magenta" />
+            <span className="h-3 w-3 bg-yellow" />
+            <span className="h-3 w-3 bg-cyan" />
+          </div>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink mb-4 tracking-[-0.03em] leading-[1.02]">
             {t('title')}
           </h1>
-          <p className="text-gray-300 text-base sm:text-lg">
-            {t('subtitle')}
-          </p>
+          <p className="text-ink-soft text-lg leading-relaxed">{t('subtitle')}</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
-          {/* Direct channels & info */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          {/* Direct Channels */}
           <div className="space-y-5">
-            <div>
-              <div className="flex items-center gap-2.5 mb-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-blue-400" />
-                <h2 className="text-xl sm:text-2xl font-bold text-white">
-                  {locale === 'en' ? 'Direct Communication' : 'Birbaşa Əlaqə'}
-                </h2>
-              </div>
-              <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                {locale === 'en'
-                  ? 'We reply within 24 hours. The fastest way to get in touch is via WhatsApp.'
-                  : 'Bütün müraciətlərə 24 saat ərzində cavab veririk. Ən sürətli əlaqə yolu WhatsApp-dır.'}
-              </p>
-            </div>
+            <h2 className="font-display text-2xl font-extrabold text-ink">
+              {isEn ? 'Direct Communication' : 'Birbaşa Əlaqə'}
+            </h2>
+            <p className="text-ink-soft text-base leading-relaxed max-w-[46ch]">
+              {isEn
+                ? 'We reply within 24 hours. The fastest way to reach us is directly via WhatsApp.'
+                : 'Bütün müraciətlərə 24 saat ərzində cavab veririk. Ən sürətli əlaqə yolu WhatsApp-dır.'}
+            </p>
 
-            {/* WhatsApp Big Card */}
             <a
               href={WHATSAPP}
               target="_blank"
               rel="noopener noreferrer"
-              className="card card-hover p-6 rounded-2xl flex items-center gap-4 group"
+              className="group p-6 rounded-[6px] border-[1.5px] border-ink flex items-center justify-between gap-4 bg-emerald-700 text-white hover:bg-emerald-800 transition-colors"
             >
-              <span className="icon-plate h-12 w-12 rounded-xl text-green-400 bg-green-500/10 border-green-500/20 group-hover:scale-110 transition-transform">
-                <MessageCircle size={24} />
-              </span>
-              <div>
-                <div className="text-xs text-green-400 font-medium">WhatsApp (Ən sürətli)</div>
-                <div className="text-white font-bold text-lg">+994 55 812 14 00</div>
+              <div className="flex items-center gap-4">
+                <MessageCircle size={28} className="shrink-0" />
+                <div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-emerald-100">
+                    {isEn ? 'WhatsApp (Fastest)' : 'WhatsApp (Ən sürətli)'}
+                  </div>
+                  <div className="font-display font-extrabold text-xl font-mono">+994 55 812 14 00</div>
+                </div>
               </div>
+              <ArrowUpRight size={22} className="shrink-0" />
             </a>
 
-            {/* Instagram Big Card */}
             <a
               href={INSTAGRAM}
               target="_blank"
               rel="noopener noreferrer"
-              className="card card-hover p-6 rounded-2xl flex items-center gap-4 group"
+              className="px-frame px-frame-hover group p-6 rounded-[6px] flex items-center justify-between gap-4 bg-paper text-ink"
             >
-              <span className="icon-plate h-12 w-12 rounded-xl text-pink-400 bg-pink-500/10 border-pink-500/20 group-hover:scale-110 transition-transform">
-                <InstagramIcon size={24} />
-              </span>
-              <div>
-                <div className="text-xs text-pink-400 font-medium">Instagram</div>
-                <div className="text-white font-bold text-lg">@pixel.digital.service</div>
+              <div className="flex items-center gap-4">
+                <InstagramIcon size={26} className="text-magenta-deep shrink-0" />
+                <div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-magenta-deep">
+                    Instagram
+                  </div>
+                  <div className="font-display font-extrabold text-xl">@pixel.digital.service</div>
+                </div>
               </div>
+              <ArrowUpRight size={22} className="shrink-0 text-ink-muted group-hover:text-ink" />
             </a>
 
-            {/* Guarantee Note */}
-            <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.07] flex items-start gap-3">
-              <Clock size={20} className="text-blue-400 mt-0.5 shrink-0" />
-              <div className="text-xs sm:text-sm text-gray-300">
-                <strong className="text-white block mb-1">
-                  {locale === 'en' ? 'Quick 24-Hour Feedback' : '24 Saat Ərzində Geri Dönüş'}
+            <div className="p-5 bg-surface border-[1.5px] border-ink/20 rounded-[6px] flex items-start gap-3">
+              <Clock size={20} className="text-cyan-deep mt-0.5 shrink-0" />
+              <div className="text-sm text-ink-soft leading-relaxed">
+                <strong className="text-ink block mb-1">
+                  {isEn ? 'Quick 24-Hour Feedback' : '24 Saat Ərzində Geri Dönüş'}
                 </strong>
-                {locale === 'en'
-                  ? 'We carefully review your task requirements and prepare an initial solution breakdown with no obligation.'
+                {isEn
+                  ? 'We review your workflow and prepare an initial solution breakdown with zero obligation.'
                   : 'Tələblərinizi analiz edir və heç bir öhdəlik olmadan ilkin həll təklifimizi hazırlayırıq.'}
               </div>
             </div>
           </div>
 
           {/* Form Card */}
-          <div className="card p-7 sm:p-9 rounded-[28px]">
-            <h3 className="text-xl font-bold text-white mb-2">
-              {locale === 'en' ? 'Send a Message' : 'Forma ilə Müraciət'}
+          <div className="bg-paper border-[1.5px] border-ink rounded-[6px] p-7 sm:p-10">
+            <h3 className="font-display text-2xl font-bold text-ink mb-2">
+              {isEn ? 'Send a Message' : 'Forma ilə Müraciət'}
             </h3>
-            <p className="text-slate-400 text-xs sm:text-sm mb-6">
-              {locale === 'en'
+            <p className="text-ink-muted text-sm mb-6">
+              {isEn
                 ? 'Fill in the details below and WhatsApp will open with your pre-filled inquiry.'
                 : 'Məlumatları daxil edin, müraciətiniz avtomatik WhatsApp mesajına çevriləcək.'}
             </p>
